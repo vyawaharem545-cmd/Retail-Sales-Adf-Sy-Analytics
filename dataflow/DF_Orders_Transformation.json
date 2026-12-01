@@ -1,0 +1,38 @@
+{
+	"name": "DF_Orders_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DelimitedText1Orders",
+						"type": "DatasetReference"
+					},
+					"name": "source1orders"
+				}
+			],
+			"sinks": [],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          OrderID as string,",
+				"          CustomerID as string,",
+				"          ProductID as string,",
+				"          Quantity as integer,",
+				"          OrderDate as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1orders",
+				"source1orders derive(Order_Year = year(OrderDate),",
+				"          Order_Month = month(OrderDate),",
+				"          Order_Day = dayOfMonth(OrderDate)) ~> derivedColumn1"
+			]
+		}
+	}
+}
