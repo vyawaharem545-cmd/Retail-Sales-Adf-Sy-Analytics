@@ -12,10 +12,21 @@
 					"name": "source1orders"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "Parquet3orders",
+						"type": "DatasetReference"
+					},
+					"name": "sink1orders"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "filter1"
 				}
 			],
 			"scriptLines": [
@@ -29,9 +40,18 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> source1orders",
-				"source1orders derive(Order_Year = year(OrderDate),",
+				"filter1 derive(Order_Year = year(OrderDate),",
 				"          Order_Month = month(OrderDate),",
-				"          Order_Day = dayOfMonth(OrderDate)) ~> derivedColumn1"
+				"          Order_Day = dayOfMonth(OrderDate)) ~> derivedColumn1",
+				"source1orders filter(Quantity>0) ~> filter1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1orders"
 			]
 		}
 	}
