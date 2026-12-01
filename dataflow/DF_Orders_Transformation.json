@@ -18,7 +18,11 @@
 						"referenceName": "Parquet3orders",
 						"type": "DatasetReference"
 					},
-					"name": "sink1orders"
+					"name": "sink1orders",
+					"rejectedDataLinkedService": {
+						"referenceName": "AzureDataLakeStorage2",
+						"type": "LinkedServiceReference"
+					}
 				}
 			],
 			"transformations": [
