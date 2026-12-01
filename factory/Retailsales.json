@@ -1,0 +1,19 @@
+{
+	"name": "Retailsales",
+	"properties": {
+		"globalConfigurations": {
+			"PipelineBillingEnabled": "true"
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "9accb987-4e0c-4002-913d-4b509a294203",
+		"tenantId": "f765a2bd-d713-44a2-93b0-7c9ac0829f19"
+	}
+}

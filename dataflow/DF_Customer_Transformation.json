@@ -1,0 +1,133 @@
+{
+	"name": "DF_Customer_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DelimitedText1Customers",
+						"type": "DatasetReference"
+					},
+					"name": "customersdata"
+				},
+				{
+					"dataset": {
+						"referenceName": "DelimitedText1Customers",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "Parquet1",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				},
+				{
+					"dataset": {
+						"referenceName": "Parquet2",
+						"type": "DatasetReference"
+					},
+					"name": "sink2",
+					"description": "Export data to Parquet2",
+					"rejectedDataLinkedService": {
+						"referenceName": "AzureDataLakeStorage2",
+						"type": "LinkedServiceReference"
+					}
+				}
+			],
+			"transformations": [
+				{
+					"name": "aggregate1"
+				},
+				{
+					"name": "surrogateKey1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
+				},
+				{
+					"name": "split1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          CustomerID as string,",
+				"          CustomerName as string,",
+				"          Gender as string,",
+				"          Age as string,",
+				"          City as string,",
+				"          State as string,",
+				"          JoinDate as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> customersdata",
+				"source(output(",
+				"          CustomerID as string,",
+				"          CustomerName as string,",
+				"          Gender as string,",
+				"          Age as string,",
+				"          City as string,",
+				"          State as string,",
+				"          JoinDate as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"customersdata aggregate(groupBy(CustomerID),",
+				"     aggregatedJoindate = max(JoinDate)) ~> aggregate1",
+				"aggregate1 keyGenerate(output(RowID as long),",
+				"     startAt: 1L,",
+				"     stepValue: 1L) ~> surrogateKey1",
+				"surrogateKey1 filter(RowID==1) ~> filter1",
+				"select1 derive(Customer_Name = trim(Customer_Name),",
+				"          UpdateCity = trim(City),",
+				"          UpdateState = trim(State),",
+				"          Derived_State = upper(State),",
+				"          Derived_City = upper(City),",
+				"          Derived_Age = iifNull(toInteger(Age),18)) ~> derivedColumn1",
+				"source1 select(mapColumn(",
+				"          Customer_ID = CustomerID,",
+				"          Customer_Name = CustomerName,",
+				"          Gender,",
+				"          Age,",
+				"          City,",
+				"          State,",
+				"          JoinDate",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"derivedColumn1 split({Derived_Age}<18&&{Derived_Age}>100,",
+				"     disjoint: false) ~> split1@(Age)",
+				"filter1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     saveOrder: 1) ~> sink1",
+				"split1@Age sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0722,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink2"
+			]
+		}
+	}
+}
