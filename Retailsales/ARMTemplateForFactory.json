@@ -1043,7 +1043,11 @@
 								"referenceName": "Parquet3orders",
 								"type": "DatasetReference"
 							},
-							"name": "sink1orders"
+							"name": "sink1orders",
+							"rejectedDataLinkedService": {
+								"referenceName": "AzureDataLakeStorage2",
+								"type": "LinkedServiceReference"
+							}
 						}
 					],
 					"transformations": [
@@ -1082,7 +1086,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/DelimitedText1Orders')]",
-				"[concat(variables('factoryId'), '/datasets/Parquet3orders')]"
+				"[concat(variables('factoryId'), '/datasets/Parquet3orders')]",
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage2')]"
 			]
 		},
 		{
