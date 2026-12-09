@@ -1,0 +1,16 @@
+{
+	"name": "RetailsaleCP",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "094b1090-9d77-4632-9b76-646a2072f6f3",
+		"tenantId": "988d57c5-0565-4c92-b20c-f9b6efca0228"
+	}
+}
