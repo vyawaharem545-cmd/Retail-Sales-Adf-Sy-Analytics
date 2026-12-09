@@ -2,7 +2,7 @@
 	"name": "DelimitedText1Products",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureDataLakeStorage2",
+			"referenceName": "AzureDataLakeStorage3",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -11,7 +11,6 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": "Products.csv",
-				"folderPath": "Output",
 				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",

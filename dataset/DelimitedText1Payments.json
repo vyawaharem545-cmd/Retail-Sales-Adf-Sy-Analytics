@@ -2,7 +2,7 @@
 	"name": "DelimitedText1Payments",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureDataLakeStorage2",
+			"referenceName": "AzureDataLakeStorage3",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -10,8 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Payments.csv",
-				"folderPath": "Output",
+				"fileName": "payments.csv",
 				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",
