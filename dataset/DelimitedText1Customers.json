@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "part-00000-7541fa0d-1314-492e-9079-2f1fc02a25d1-c000.csv",
+				"fileName": "part01-00000-7541fa0d-1314-492e-9079-2f1fc02a25d1-c000.csv",
 				"folderPath": "Customers_cleansed",
 				"fileSystem": "silver"
 			},
