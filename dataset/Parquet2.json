@@ -10,6 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+				"folderPath": "customers_datatransform",
 				"fileSystem": "silver"
 			},
 			"compressionCodec": "snappy"
