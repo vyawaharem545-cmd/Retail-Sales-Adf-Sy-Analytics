@@ -35,7 +35,7 @@
 					"name": "sink2",
 					"description": "Export data to Parquet2",
 					"rejectedDataLinkedService": {
-						"referenceName": "AzureDataLakeStorage2",
+						"referenceName": "AzureDataLakeStorage3",
 						"type": "LinkedServiceReference"
 					}
 				}
@@ -108,8 +108,9 @@
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> select1",
-				"derivedColumn1 split(Derived_Age<18&&Derived_Age>100,",
-				"     disjoint: false) ~> split1@(Age)",
+				"derivedColumn1 split(Derived_Age>18,",
+				"     Derived_Age<18&&Derived_Age>100,",
+				"     disjoint: false) ~> split1@(DerivedAge, Ageligibility)",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
@@ -119,7 +120,7 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     saveOrder: 1) ~> sink1",
-				"split1@Age sink(allowSchemaDrift: true,",
+				"split1@DerivedAge sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
 				"     umask: 0722,",
