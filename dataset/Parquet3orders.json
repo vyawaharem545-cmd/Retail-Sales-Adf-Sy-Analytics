@@ -11,6 +11,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": "orderstransform",
+				"folderPath": "order",
 				"fileSystem": "silver"
 			},
 			"compressionCodec": "snappy"
