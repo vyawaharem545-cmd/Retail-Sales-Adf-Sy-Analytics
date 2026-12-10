@@ -25,7 +25,11 @@
 						"referenceName": "Parquet1",
 						"type": "DatasetReference"
 					},
-					"name": "sink1"
+					"name": "sink1",
+					"rejectedDataLinkedService": {
+						"referenceName": "AzureDataLakeStorage3",
+						"type": "LinkedServiceReference"
+					}
 				},
 				{
 					"dataset": {
@@ -81,8 +85,7 @@
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false,",
-				"     wildcardPaths:['https://storagersales.blob.core.windows.net/silver']) ~> source1",
+				"     ignoreNoFilesFound: false) ~> source1",
 				"customersdata aggregate(groupBy(CustomerID),",
 				"     aggregatedJoindate = max(JoinDate)) ~> aggregate1",
 				"aggregate1 keyGenerate(output(RowID as long),",
