@@ -82,7 +82,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     wildcardPaths:['silver/customers_datatransform/customerstransform']) ~> source1",
+				"     wildcardPaths:['https://storagersales.blob.core.windows.net/silver']) ~> source1",
 				"customersdata aggregate(groupBy(CustomerID),",
 				"     aggregatedJoindate = max(JoinDate)) ~> aggregate1",
 				"aggregate1 keyGenerate(output(RowID as long),",
