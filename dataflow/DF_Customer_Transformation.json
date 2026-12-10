@@ -55,9 +55,6 @@
 				},
 				{
 					"name": "select1"
-				},
-				{
-					"name": "split1"
 				}
 			],
 			"scriptLines": [
@@ -108,9 +105,6 @@
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> select1",
-				"derivedColumn1 split(Derived_Age>18,",
-				"     Derived_Age<18&&Derived_Age>100,",
-				"     disjoint: false) ~> split1@(DerivedAge, Ageligibility)",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
@@ -120,7 +114,7 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     saveOrder: 1) ~> sink1",
-				"split1@DerivedAge sink(allowSchemaDrift: true,",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
 				"     umask: 0722,",
