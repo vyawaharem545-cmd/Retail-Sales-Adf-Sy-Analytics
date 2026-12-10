@@ -20,7 +20,7 @@
 					},
 					"name": "sink1orders",
 					"rejectedDataLinkedService": {
-						"referenceName": "AzureDataLakeStorage2",
+						"referenceName": "AzureDataLakeStorage3",
 						"type": "LinkedServiceReference"
 					}
 				}
