@@ -20,31 +20,23 @@
 		},
 		"schema": [
 			{
-				"name": "CustomerID",
+				"name": "ProductID",
 				"type": "String"
 			},
 			{
-				"name": "CustomerName",
+				"name": "ProductName",
 				"type": "String"
 			},
 			{
-				"name": "Gender",
+				"name": "Category",
 				"type": "String"
 			},
 			{
-				"name": "Age",
+				"name": "Brand",
 				"type": "String"
 			},
 			{
-				"name": "City",
-				"type": "String"
-			},
-			{
-				"name": "State",
-				"type": "String"
-			},
-			{
-				"name": "JoinDate",
+				"name": "Price",
 				"type": "String"
 			}
 		]
