@@ -14,7 +14,15 @@
 			],
 			"sinks": [
 				{
-					"name": "sink1"
+					"dataset": {
+						"referenceName": "Parquet3Product",
+						"type": "DatasetReference"
+					},
+					"name": "sink1",
+					"rejectedDataLinkedService": {
+						"referenceName": "AzureDataLakeStorage3",
+						"type": "LinkedServiceReference"
+					}
 				}
 			],
 			"transformations": [
@@ -38,9 +46,23 @@
 				"     ignoreNoFilesFound: false) ~> source1",
 				"filter1 derive(Category = upper(Category),",
 				"          ProductName = rtrim(ProductName)) ~> derivedColumn1",
-				"source1 filter(ERROR_FUNCTION('')) ~> filter1",
+				"source1 filter(Price>'0') ~> filter1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     input(",
+				"          OrderID as string,",
+				"          CustomerID as string,",
+				"          ProductID as string,",
+				"          Quantity as integer,",
+				"          OrderDate as date,",
+				"          Order_Year as integer,",
+				"          Order_Month as integer,",
+				"          Order_Day as integer",
+				"     ),",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> sink1"
 			]
