@@ -39,7 +39,7 @@
 				"          ProductName as string,",
 				"          Category as string,",
 				"          Brand as string,",
-				"          Price as string",
+				"          Price as integer",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
