@@ -43,6 +43,9 @@
 						"referenceName": "AzureDataLakeStorage3",
 						"type": "LinkedServiceReference"
 					}
+				},
+				{
+					"name": "sink3"
 				}
 			],
 			"transformations": [
@@ -66,6 +69,12 @@
 				},
 				{
 					"name": "split1"
+				},
+				{
+					"name": "alterRow1"
+				},
+				{
+					"name": "aggregate2"
 				}
 			],
 			"scriptLines": [
@@ -100,7 +109,7 @@
 				"     startAt: 1L,",
 				"     stepValue: 1L) ~> surrogateKey1",
 				"surrogateKey1 filter(RowID==1) ~> filter1",
-				"select1 derive(Customer_Name = trim(Customer_Name),",
+				"alterRow1 derive(Customer_Name = trim(Customer_Name),",
 				"          UpdateCity = trim(City),",
 				"          UpdateState = trim(State),",
 				"          Derived_State = upper(State),",
@@ -121,6 +130,9 @@
 				"filter3 split(toInteger(Age)>=18 && toInteger(Age)<=100,",
 				"     toInteger(Age)<18 || toInteger(Age)>100,",
 				"     disjoint: false) ~> split1@(validAge, invalidAge)",
+				"aggregate2 alterRow(deleteIf(count_id>1)) ~> alterRow1",
+				"select1 aggregate(groupBy(Customer_ID),",
+				"     count_id = count('CustomerID')) ~> aggregate2",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
@@ -137,7 +149,11 @@
 				"     preCommands: [],",
 				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> sink2"
+				"     skipDuplicateMapOutputs: true) ~> sink2",
+				"alterRow1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink3"
 			]
 		}
 	}
