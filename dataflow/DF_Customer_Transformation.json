@@ -13,17 +13,11 @@
 				},
 				{
 					"dataset": {
-						"referenceName": "DelimitedText1Customers",
-						"type": "DatasetReference"
-					},
-					"name": "source1"
-				},
-				{
-					"dataset": {
 						"referenceName": "CustomerData",
 						"type": "DatasetReference"
 					},
-					"name": "source2"
+					"name": "source1",
+					"description": "Import data from CustomerData, age, mapping, null check"
 				}
 			],
 			"sinks": [
@@ -68,7 +62,10 @@
 					"name": "select1"
 				},
 				{
-					"name": "filter2"
+					"name": "filter3"
+				},
+				{
+					"name": "split1"
 				}
 			],
 			"scriptLines": [
@@ -88,18 +85,6 @@
 				"          CustomerID as string,",
 				"          CustomerName as string,",
 				"          Gender as string,",
-				"          Age as integer,",
-				"          City as string,",
-				"          State as string,",
-				"          JoinDate as date",
-				"     ),",
-				"     allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> source1",
-				"source(output(",
-				"          CustomerID as short,",
-				"          CustomerName as string,",
-				"          Gender as string,",
 				"          Age as string,",
 				"          City as string,",
 				"          State as string,",
@@ -108,7 +93,7 @@
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> source2",
+				"     ignoreNoFilesFound: false) ~> source1",
 				"customersdata aggregate(groupBy(CustomerID),",
 				"     aggregatedJoindate = max(JoinDate)) ~> aggregate1",
 				"aggregate1 keyGenerate(output(RowID as long),",
@@ -120,7 +105,7 @@
 				"          UpdateState = trim(State),",
 				"          Derived_State = upper(State),",
 				"          Derived_City = upper(City),",
-				"          Derived_Age = iifNull(toInteger(Age),18)) ~> derivedColumn1",
+				"          Age = iifNull(toInteger(Age),18)) ~> derivedColumn1",
 				"source1 select(mapColumn(",
 				"          Customer_ID = CustomerID,",
 				"          Customer_Name = CustomerName,",
@@ -132,7 +117,10 @@
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> select1",
-				"source2 filter(!isNull(CustomerName)) ~> filter2",
+				"derivedColumn1 filter(!isNull(Customer_Name)&&!isNull(City)) ~> filter3",
+				"filter3 split(toInteger(Age)>=18 && toInteger(Age)<=100,",
+				"     toInteger(Age)<18 || toInteger(Age)>100,",
+				"     disjoint: false) ~> split1@(validAge, invalidAge)",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
@@ -142,7 +130,7 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     saveOrder: 1) ~> sink1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"split1@validAge sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     format: 'parquet',",
 				"     umask: 0722,",
