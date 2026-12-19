@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Customers-2026-12-19.csv",
+				"fileName": "Customer-2026-12-19.csv",
 				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",
