@@ -775,6 +775,57 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/Customer_Summary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage3",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "gold"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Customer_summary_Prq')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage3",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "gold"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/DelimitedText1Customers')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -1191,6 +1242,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
+						"fileName": ".parquet",
 						"fileSystem": "silver"
 					},
 					"compressionCodec": "snappy"
@@ -1528,7 +1580,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/summary')]",
+			"name": "[concat(parameters('factoryName'), '/category_wise_sales')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1537,16 +1589,85 @@
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
-				"type": "DelimitedText",
+				"type": "Parquet",
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
 						"fileSystem": "gold"
 					},
-					"columnDelimiter": ",",
-					"escapeChar": "\\",
-					"firstRowAsHeader": true,
-					"quoteChar": "\""
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/monthySalesPrq')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage3",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "gold"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/product_summary_prq')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage3",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "gold"
+					},
+					"compressionCodec": "snappy"
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/state_wise_sales_prq')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "AzureDataLakeStorage3",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Parquet",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileSystem": "gold"
+					},
+					"compressionCodec": "snappy"
 				},
 				"schema": []
 			},
@@ -1628,21 +1749,70 @@
 					"sinks": [
 						{
 							"dataset": {
-								"referenceName": "summary",
+								"referenceName": "Customer_summary_Prq",
 								"type": "DatasetReference"
 							},
-							"name": "sink1"
+							"name": "CustomersSummary"
+						},
+						{
+							"dataset": {
+								"referenceName": "product_summary_prq",
+								"type": "DatasetReference"
+							},
+							"name": "productsSummary"
+						},
+						{
+							"dataset": {
+								"referenceName": "monthySalesPrq",
+								"type": "DatasetReference"
+							},
+							"name": "monthysales"
+						},
+						{
+							"dataset": {
+								"referenceName": "state_wise_sales_prq",
+								"type": "DatasetReference"
+							},
+							"name": "StateWiseSales"
+						},
+						{
+							"dataset": {
+								"referenceName": "category_wise_sales",
+								"type": "DatasetReference"
+							},
+							"name": "categoryWiseSales"
 						}
 					],
 					"transformations": [
 						{
-							"name": "join1"
+							"name": "joinOrderCustomer"
 						},
 						{
-							"name": "join2"
+							"name": "joinProduct"
 						},
 						{
-							"name": "join3"
+							"name": "joinPayment"
+						},
+						{
+							"name": "totalAmount"
+						},
+						{
+							"name": "customerSummary"
+						},
+						{
+							"name": "productSummary"
+						},
+						{
+							"name": "MonthlySales"
+						},
+						{
+							"name": "salesMonth"
+						},
+						{
+							"name": "stateWiseSale"
+						},
+						{
+							"name": "categoryWiseSale"
 						}
 					],
 					"scriptLines": [
@@ -1697,30 +1867,83 @@
 						"     format: 'parquet',",
 						"     partitionBy('hash', 1)) ~> paymentsSilver",
 						"ordersSilver, customersSilver join(CustomerID == Customer_ID,",
-						"     joinType:'inner',",
-						"     matchType:'exact',",
-						"     ignoreSpaces: false,",
-						"     partitionBy('hash', 1),",
-						"     broadcast: 'auto')~> join1",
-						"join1, productsSilver join(ordersSilver@ProductID == productsSilver@ProductID,",
-						"     joinType:'inner',",
-						"     matchType:'exact',",
-						"     ignoreSpaces: false,",
-						"     partitionBy('hash', 1),",
-						"     broadcast: 'auto')~> join2",
-						"join2, paymentsSilver join(Customer_ID == 'PaymentID',",
 						"     joinType:'left',",
 						"     matchType:'exact',",
 						"     ignoreSpaces: false,",
 						"     partitionBy('hash', 1),",
-						"     broadcast: 'auto')~> join3",
-						"join3 sink(allowSchemaDrift: true,",
+						"     broadcast: 'auto')~> joinOrderCustomer",
+						"joinOrderCustomer, productsSilver join(ordersSilver@ProductID == productsSilver@ProductID,",
+						"     joinType:'left',",
+						"     matchType:'exact',",
+						"     ignoreSpaces: false,",
+						"     partitionBy('hash', 1),",
+						"     broadcast: 'auto')~> joinProduct",
+						"joinProduct, paymentsSilver join(ordersSilver@OrderID == toString(paymentsSilver@OrderID),",
+						"     joinType:'left',",
+						"     matchType:'exact',",
+						"     ignoreSpaces: false,",
+						"     partitionBy('hash', 1),",
+						"     broadcast: 'auto')~> joinPayment",
+						"joinPayment derive(Total_Amount = toInteger(Quantity) * toInteger(Price)) ~> totalAmount",
+						"totalAmount aggregate(groupBy(CustomerID,",
+						"          Customer_Name),",
+						"     Total_Orders = countDistinct(paymentsSilver@OrderID),",
+						"          Total_Spend = sum(Total_Amount)) ~> customerSummary",
+						"totalAmount aggregate(groupBy(productsSilver@ProductID,",
+						"          ProductName,",
+						"          Category),",
+						"     Total_Quantity_Sold = sum(toInteger(Quantity)),",
+						"          Total_Revenue = sum(Total_Amount)) ~> productSummary",
+						"salesMonth aggregate(groupBy(SalesMonth),",
+						"     TotalOrders = countDistinct(ordersSilver@OrderID),",
+						"          MonthlyRevenue = sum(Total_Amount)) ~> MonthlySales",
+						"totalAmount derive(SalesMonth = toString(OrderDate, 'yyyy-MM')) ~> salesMonth",
+						"totalAmount aggregate(groupBy(State),",
+						"     Total_Orders = countDistinct(ordersSilver@OrderID),",
+						"          Total_Revenue = sum(Total_Amount)) ~> stateWiseSale",
+						"totalAmount aggregate(groupBy(Category),",
+						"     Total_Quantity_Sold = sum(toInteger(Quantity)),",
+						"          Total_Revenue = sum(Total_Amount)) ~> categoryWiseSale",
+						"customerSummary sink(allowSchemaDrift: true,",
 						"     validateSchema: false,",
+						"     format: 'parquet',",
 						"     umask: 0022,",
 						"     preCommands: [],",
 						"     postCommands: [],",
 						"     skipDuplicateMapInputs: true,",
-						"     skipDuplicateMapOutputs: true) ~> sink1"
+						"     skipDuplicateMapOutputs: true) ~> CustomersSummary",
+						"productSummary sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     format: 'parquet',",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> productsSummary",
+						"MonthlySales sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     format: 'parquet',",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> monthysales",
+						"stateWiseSale sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     format: 'parquet',",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> StateWiseSales",
+						"categoryWiseSale sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     format: 'parquet',",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> categoryWiseSales"
 					]
 				}
 			},
@@ -1729,7 +1952,11 @@
 				"[concat(variables('factoryId'), '/datasets/Parquet_silver_orders')]",
 				"[concat(variables('factoryId'), '/datasets/Parquet_silver_products')]",
 				"[concat(variables('factoryId'), '/datasets/Parquet_payments_silver')]",
-				"[concat(variables('factoryId'), '/datasets/summary')]"
+				"[concat(variables('factoryId'), '/datasets/Customer_summary_Prq')]",
+				"[concat(variables('factoryId'), '/datasets/product_summary_prq')]",
+				"[concat(variables('factoryId'), '/datasets/monthySalesPrq')]",
+				"[concat(variables('factoryId'), '/datasets/state_wise_sales_prq')]",
+				"[concat(variables('factoryId'), '/datasets/category_wise_sales')]"
 			]
 		},
 		{
@@ -2065,6 +2292,111 @@
 				"[concat(variables('factoryId'), '/datasets/DelimitedText1Products')]",
 				"[concat(variables('factoryId'), '/datasets/Parquet3Product')]",
 				"[concat(variables('factoryId'), '/linkedServices/AzureDataLakeStorage3')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/dataflow1')]",
+			"type": "Microsoft.DataFactory/factories/dataflows",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "MappingDataFlow",
+				"typeProperties": {
+					"sources": [
+						{
+							"dataset": {
+								"referenceName": "Parquet_silver_customers",
+								"type": "DatasetReference"
+							},
+							"name": "source1"
+						},
+						{
+							"dataset": {
+								"referenceName": "Parquet_silver_orders",
+								"type": "DatasetReference"
+							},
+							"name": "source2"
+						}
+					],
+					"sinks": [
+						{
+							"dataset": {
+								"referenceName": "Bronze",
+								"type": "DatasetReference"
+							},
+							"name": "sink1"
+						}
+					],
+					"transformations": [
+						{
+							"name": "join1",
+							"description": "Left outer join on 'cust' and 'ord'"
+						},
+						{
+							"name": "aggregate1"
+						},
+						{
+							"name": "surrogateKey1"
+						}
+					],
+					"scriptLines": [
+						"source(output(",
+						"          Customer_ID as string,",
+						"          Customer_Name as string,",
+						"          Gender as string,",
+						"          Age as string,",
+						"          City as string,",
+						"          State as string,",
+						"          Derived_City as string",
+						"     ),",
+						"     allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     ignoreNoFilesFound: false,",
+						"     format: 'parquet') ~> source1",
+						"source(output(",
+						"          OrderID as string,",
+						"          CustomerID as string,",
+						"          ProductID as string,",
+						"          Quantity as string,",
+						"          OrderDate as string",
+						"     ),",
+						"     allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     ignoreNoFilesFound: false,",
+						"     format: 'parquet') ~> source2",
+						"source1, source2 join(Customer_ID == CustomerID,",
+						"     joinType:'left',",
+						"     matchType:'exact',",
+						"     ignoreSpaces: false,",
+						"     broadcast: 'auto')~> join1",
+						"surrogateKey1 aggregate(groupBy(Rownumber),",
+						"     OrderID = count(OrderID)) ~> aggregate1",
+						"join1 keyGenerate(output(Rownumber as long),",
+						"     startAt: 1L,",
+						"     stepValue: 1L) ~> surrogateKey1",
+						"aggregate1 sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     input(",
+						"          CustomerID as string,",
+						"          CustomerName as string,",
+						"          Gender as string,",
+						"          Age as string,",
+						"          City as string,",
+						"          State as string,",
+						"          JoinDate as string,",
+						"          {_rescued_data} as string",
+						"     ),",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true) ~> sink1"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/Parquet_silver_customers')]",
+				"[concat(variables('factoryId'), '/datasets/Parquet_silver_orders')]",
+				"[concat(variables('factoryId'), '/datasets/Bronze')]"
 			]
 		}
 	]
