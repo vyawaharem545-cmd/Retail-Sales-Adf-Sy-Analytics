@@ -161,13 +161,14 @@
 				"          State as string,",
 				"          JoinDate as string",
 				"     ),",
-				"     filePattern:'Customer_2',",
+				"     partitionFileNames:['Customer2'],",
 				"     umask: 0722,",
 				"     preCommands: [],",
 				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     saveOrder: 2,",
+				"     partitionBy('hash', 1),",
 				"     format: 'parquet') ~> sink2"
 			]
 		}
