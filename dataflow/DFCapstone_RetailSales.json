@@ -36,10 +36,38 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "summary",
+						"referenceName": "Customer_summary_Prq",
 						"type": "DatasetReference"
 					},
-					"name": "sink1"
+					"name": "CustomersSummary"
+				},
+				{
+					"dataset": {
+						"referenceName": "product_summary_prq",
+						"type": "DatasetReference"
+					},
+					"name": "productsSummary"
+				},
+				{
+					"dataset": {
+						"referenceName": "monthy_sales_prq",
+						"type": "DatasetReference"
+					},
+					"name": "monthysales"
+				},
+				{
+					"dataset": {
+						"referenceName": "state_wise_sales_prq",
+						"type": "DatasetReference"
+					},
+					"name": "StateWiseSales"
+				},
+				{
+					"dataset": {
+						"referenceName": "category_wise_sales",
+						"type": "DatasetReference"
+					},
+					"name": "categoryWiseSales"
 				}
 			],
 			"transformations": [
@@ -59,10 +87,19 @@
 					"name": "customerSummary"
 				},
 				{
-					"name": "aggregate2"
+					"name": "productSummary"
 				},
 				{
-					"name": "aggregate3"
+					"name": "MonthlySales"
+				},
+				{
+					"name": "salesMonth"
+				},
+				{
+					"name": "stateWiseSale"
+				},
+				{
+					"name": "categoryWiseSale"
 				}
 			],
 			"scriptLines": [
@@ -139,15 +176,61 @@
 				"          Customer_Name),",
 				"     Total_Orders = countDistinct(paymentsSilver@OrderID),",
 				"          Total_Spend = sum(Total_Amount)) ~> customerSummary",
-				"totalAmount aggregate() ~> aggregate2",
-				"totalAmount aggregate() ~> aggregate3",
+				"totalAmount aggregate(groupBy(productsSilver@ProductID,",
+				"          ProductName,",
+				"          Category),",
+				"     Total_Quantity_Sold = sum(toInteger(Quantity)),",
+				"          Total_Revenue = sum(Total_Amount)) ~> productSummary",
+				"salesMonth aggregate(groupBy({Sales_Month }),",
+				"     Total_Orders = countDistinct(ordersSilver@OrderID),",
+				"          Monthly_Revenue = sum(Total_Amount)) ~> MonthlySales",
+				"totalAmount derive({Sales_Month } = toString(OrderDate, 'yyyy-MM')) ~> salesMonth",
+				"totalAmount aggregate(groupBy(State),",
+				"     Total_Orders = countDistinct(ordersSilver@OrderID),",
+				"          Total_Revenue = sum(Total_Amount)) ~> stateWiseSale",
+				"totalAmount aggregate(groupBy(Category),",
+				"     Total_Quantity_Sold = sum(toInteger(Quantity)),",
+				"          Total_Revenue = sum(Total_Amount)) ~> categoryWiseSale",
 				"customerSummary sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     format: 'parquet',",
 				"     umask: 0022,",
 				"     preCommands: [],",
 				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> sink1"
+				"     skipDuplicateMapOutputs: true) ~> CustomersSummary",
+				"productSummary sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> productsSummary",
+				"MonthlySales sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> monthysales",
+				"stateWiseSale sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> StateWiseSales",
+				"categoryWiseSale sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> categoryWiseSales"
 			]
 		}
 	}
