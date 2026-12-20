@@ -1167,7 +1167,6 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "customerderivedata",
 						"fileSystem": "silver"
 					},
 					"compressionCodec": "snappy"
