@@ -50,7 +50,7 @@
 				},
 				{
 					"dataset": {
-						"referenceName": "monthy_sales_prq",
+						"referenceName": "monthySalesPrq",
 						"type": "DatasetReference"
 					},
 					"name": "monthysales"
@@ -182,8 +182,8 @@
 				"     Total_Quantity_Sold = sum(toInteger(Quantity)),",
 				"          Total_Revenue = sum(Total_Amount)) ~> productSummary",
 				"salesMonth aggregate(groupBy({Sales_Month }),",
-				"     Total_Orders = countDistinct(ordersSilver@OrderID),",
-				"          Monthly_Revenue = sum(Total_Amount)) ~> MonthlySales",
+				"     TotalOrders = countDistinct(ordersSilver@OrderID),",
+				"          MonthlyRevenue = sum(Total_Amount)) ~> MonthlySales",
 				"totalAmount derive({Sales_Month } = toString(OrderDate, 'yyyy-MM')) ~> salesMonth",
 				"totalAmount aggregate(groupBy(State),",
 				"     Total_Orders = countDistinct(ordersSilver@OrderID),",
