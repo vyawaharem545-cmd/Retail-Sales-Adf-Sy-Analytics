@@ -1,0 +1,34 @@
+{
+	"name": "DFCapstone_RetailSales",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "Parquet_silver_customers",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"          Customer_ID as string,",
+				"          Customer_Name as string,",
+				"          Gender as string,",
+				"          Age as string,",
+				"          City as string,",
+				"          State as string,",
+				"          Derived_City as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> source1"
+			]
+		}
+	}
+}

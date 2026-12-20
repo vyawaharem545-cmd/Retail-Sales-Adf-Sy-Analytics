@@ -28,7 +28,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     wildcardPaths:['*.csv']) ~> source1"
+				"     wildcardPaths:['/bronze/*.csv']) ~> source1"
 			]
 		}
 	}
