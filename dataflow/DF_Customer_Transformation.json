@@ -34,7 +34,7 @@
 				},
 				{
 					"dataset": {
-						"referenceName": "Customer",
+						"referenceName": "Parquet2",
 						"type": "DatasetReference"
 					},
 					"name": "sink2",
@@ -143,15 +143,7 @@
 				"     partitionBy('hash', 1)) ~> sink1",
 				"split1@validAge sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     input(",
-				"          CustomerID as string,",
-				"          CustomerName as string,",
-				"          Gender as string,",
-				"          Age as string,",
-				"          City as string,",
-				"          State as string,",
-				"          JoinDate as string",
-				"     ),",
+				"     format: 'parquet',",
 				"     partitionFileNames:['Customer2'],",
 				"     umask: 0722,",
 				"     preCommands: [],",
@@ -159,8 +151,7 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
 				"     saveOrder: 2,",
-				"     partitionBy('hash', 1),",
-				"     format: 'parquet') ~> sink2"
+				"     partitionBy('hash', 1)) ~> sink2"
 			]
 		}
 	}
