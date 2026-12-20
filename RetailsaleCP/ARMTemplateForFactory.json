@@ -101,7 +101,7 @@
 								"type": "DataFlowReference",
 								"parameters": {},
 								"datasetParameters": {
-									"source1": {},
+									"products": {},
 									"sink1": {}
 								}
 							},
@@ -1982,7 +1982,7 @@
 								"referenceName": "DelimitedText1Products",
 								"type": "DatasetReference"
 							},
-							"name": "source1"
+							"name": "products"
 						}
 					],
 					"sinks": [
@@ -2024,12 +2024,12 @@
 						"     allowSchemaDrift: true,",
 						"     validateSchema: false,",
 						"     ignoreNoFilesFound: false,",
-						"     mode: 'read') ~> source1",
+						"     mode: 'read') ~> products",
 						"select1 derive(Category = upper(Category),",
 						"          ProductName = trim(ProductName),",
 						"          Brand = iif(upper(trim(Brand))=='NULL',\"UNKNOWN\", toString(Brand))) ~> derivedColumn1",
 						"window1 filter(Price>0 && row_num ==1) ~> filter1",
-						"source1 window(over(ProductID),",
+						"products window(over(ProductID),",
 						"     asc(Price, true),",
 						"     row_num = rowNumber()) ~> window1",
 						"filter1 select(mapColumn(",
