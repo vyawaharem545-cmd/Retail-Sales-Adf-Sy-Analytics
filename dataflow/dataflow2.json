@@ -3,32 +3,11 @@
 	"properties": {
 		"type": "MappingDataFlow",
 		"typeProperties": {
-			"sources": [
-				{
-					"dataset": {
-						"referenceName": "Bronze",
-						"type": "DatasetReference"
-					},
-					"name": "source1"
-				}
-			],
+			"sources": [],
 			"sinks": [],
 			"transformations": [],
 			"scriptLines": [
-				"source(output(",
-				"          CustomerID as string,",
-				"          CustomerName as string,",
-				"          Gender as string,",
-				"          Age as string,",
-				"          City as string,",
-				"          State as string,",
-				"          JoinDate as string,",
-				"          {_rescued_data} as string",
-				"     ),",
-				"     allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false,",
-				"     wildcardPaths:['/bronze/*.csv']) ~> source1"
+				""
 			]
 		}
 	}
