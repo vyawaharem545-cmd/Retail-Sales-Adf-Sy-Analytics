@@ -44,13 +44,25 @@
 			],
 			"transformations": [
 				{
-					"name": "join1"
+					"name": "joinOrderCustomer"
 				},
 				{
-					"name": "join2"
+					"name": "joinProduct"
 				},
 				{
-					"name": "join3"
+					"name": "joinPayment"
+				},
+				{
+					"name": "totalAmount"
+				},
+				{
+					"name": "customerSummary"
+				},
+				{
+					"name": "aggregate2"
+				},
+				{
+					"name": "aggregate3"
 				}
 			],
 			"scriptLines": [
@@ -105,24 +117,31 @@
 				"     format: 'parquet',",
 				"     partitionBy('hash', 1)) ~> paymentsSilver",
 				"ordersSilver, customersSilver join(CustomerID == Customer_ID,",
-				"     joinType:'inner',",
-				"     matchType:'exact',",
-				"     ignoreSpaces: false,",
-				"     partitionBy('hash', 1),",
-				"     broadcast: 'auto')~> join1",
-				"join1, productsSilver join(ordersSilver@ProductID == productsSilver@ProductID,",
-				"     joinType:'inner',",
-				"     matchType:'exact',",
-				"     ignoreSpaces: false,",
-				"     partitionBy('hash', 1),",
-				"     broadcast: 'auto')~> join2",
-				"join2, paymentsSilver join(Customer_ID == 'PaymentID',",
 				"     joinType:'left',",
 				"     matchType:'exact',",
 				"     ignoreSpaces: false,",
 				"     partitionBy('hash', 1),",
-				"     broadcast: 'auto')~> join3",
-				"join3 sink(allowSchemaDrift: true,",
+				"     broadcast: 'auto')~> joinOrderCustomer",
+				"joinOrderCustomer, productsSilver join(ordersSilver@ProductID == productsSilver@ProductID,",
+				"     joinType:'left',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     partitionBy('hash', 1),",
+				"     broadcast: 'auto')~> joinProduct",
+				"joinProduct, paymentsSilver join(ordersSilver@OrderID == toString(paymentsSilver@OrderID),",
+				"     joinType:'left',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     partitionBy('hash', 1),",
+				"     broadcast: 'auto')~> joinPayment",
+				"joinPayment derive(Total_Amount = toInteger(Quantity) * toInteger(Price)) ~> totalAmount",
+				"totalAmount aggregate(groupBy(CustomerID,",
+				"          Customer_Name),",
+				"     Total_Orders = countDistinct(paymentsSilver@OrderID),",
+				"          Total_Spend = sum(Total_Amount)) ~> customerSummary",
+				"totalAmount aggregate() ~> aggregate2",
+				"totalAmount aggregate() ~> aggregate3",
+				"customerSummary sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     umask: 0022,",
 				"     preCommands: [],",
