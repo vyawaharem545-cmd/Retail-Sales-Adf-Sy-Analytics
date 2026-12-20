@@ -21,6 +21,10 @@
 			],
 			"sinks": [
 				{
+					"dataset": {
+						"referenceName": "Bronze",
+						"type": "DatasetReference"
+					},
 					"name": "sink1"
 				}
 			],
@@ -73,6 +77,19 @@
 				"     stepValue: 1L) ~> surrogateKey1",
 				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     input(",
+				"          CustomerID as string,",
+				"          CustomerName as string,",
+				"          Gender as string,",
+				"          Age as string,",
+				"          City as string,",
+				"          State as string,",
+				"          JoinDate as string,",
+				"          {_rescued_data} as string",
+				"     ),",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> sink1"
 			]
