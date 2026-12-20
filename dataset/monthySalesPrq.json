@@ -1,5 +1,5 @@
 {
-	"name": "monthy_sales_prq",
+	"name": "monthySalesPrq",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureDataLakeStorage3",
