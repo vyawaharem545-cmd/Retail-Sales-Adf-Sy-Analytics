@@ -9,11 +9,42 @@
 						"referenceName": "Parquet_silver_customers",
 						"type": "DatasetReference"
 					},
-					"name": "source1"
+					"name": "customersSilver"
+				},
+				{
+					"dataset": {
+						"referenceName": "Parquet_silver_orders",
+						"type": "DatasetReference"
+					},
+					"name": "ordersSilver"
+				},
+				{
+					"dataset": {
+						"referenceName": "Parquet_silver_products",
+						"type": "DatasetReference"
+					},
+					"name": "productsSilver"
+				},
+				{
+					"dataset": {
+						"referenceName": "Parquet_payments_silver",
+						"type": "DatasetReference"
+					},
+					"name": "paymentsSilver"
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "join1"
+				},
+				{
+					"name": "join2"
+				},
+				{
+					"name": "join3"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          Customer_ID as string,",
@@ -27,7 +58,59 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     format: 'parquet') ~> source1"
+				"     format: 'parquet',",
+				"     partitionBy('hash', 1)) ~> customersSilver",
+				"source(output(",
+				"          OrderID as string,",
+				"          CustomerID as string,",
+				"          ProductID as string,",
+				"          Quantity as string,",
+				"          OrderDate as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet',",
+				"     partitionBy('hash', 1)) ~> ordersSilver",
+				"source(output(",
+				"          ProductID as string,",
+				"          ProductName as string,",
+				"          Category as string,",
+				"          Brand as string,",
+				"          Price as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> productsSilver",
+				"source(output(",
+				"          PaymentID as long,",
+				"          OrderID as long,",
+				"          PaymentMode as string,",
+				"          PaymentDate as string,",
+				"          Amount as long",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet',",
+				"     partitionBy('hash', 1)) ~> paymentsSilver",
+				"ordersSilver, customersSilver join(OrderID == Customer_ID,",
+				"     joinType:'right',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> join1",
+				"productsSilver, ordersSilver join(productsSilver@ProductID == OrderID,",
+				"     joinType:'left',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     partitionBy('hash', 1),",
+				"     broadcast: 'auto')~> join2",
+				"paymentsSilver, ordersSilver join(ordersSilver@OrderID == PaymentID,",
+				"     joinType:'right',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> join3"
 			]
 		}
 	}

@@ -1,0 +1,41 @@
+{
+	"name": "Parquet_payments_silver",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage3",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "payments.parquet",
+				"fileSystem": "silver"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "PaymentID",
+				"type": "INT64"
+			},
+			{
+				"name": "OrderID",
+				"type": "INT64"
+			},
+			{
+				"name": "PaymentMode",
+				"type": "UTF8"
+			},
+			{
+				"name": "PaymentDate",
+				"type": "UTF8"
+			},
+			{
+				"name": "Amount",
+				"type": "INT64"
+			}
+		]
+	}
+}
