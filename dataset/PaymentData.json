@@ -1,5 +1,5 @@
 {
-	"name": "SilverPayment",
+	"name": "PaymentData",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "AzureDataLakeStorage3",
