@@ -31,6 +31,13 @@
 				},
 				{
 					"name": "filter1"
+				},
+				{
+					"name": "window1"
+				},
+				{
+					"name": "select1",
+					"description": "Renaming filter1 to select1 with columns 'ProductID, ProductName, Category, Brand, Price, row_num'"
 				}
 			],
 			"scriptLines": [
@@ -47,11 +54,23 @@
 				"     enableCdc: true,",
 				"     mode: 'read',",
 				"     skipInitialLoad: false) ~> source1",
-				"filter1 derive(Category = upper(Category),",
+				"select1 derive(Category = upper(Category),",
 				"          ProductName = trim(ProductName),",
 				"          Brand = iif(upper(trim(Brand))=='NULL',\"UNKNOWN\", toString(Brand))) ~> derivedColumn1",
-				"source1 filter(Price>0",
+				"window1 filter(Price>0 && row_num ==1",
 				") ~> filter1",
+				"source1 window(over(ProductID),",
+				"     asc(Price, true),",
+				"     row_num = rowNumber()) ~> window1",
+				"filter1 select(mapColumn(",
+				"          ProductID,",
+				"          ProductName,",
+				"          Category,",
+				"          Brand,",
+				"          Price",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
